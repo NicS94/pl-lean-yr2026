@@ -275,12 +275,13 @@ def mystery : Bool → Bool :=
 /-
   __Exercise__: find a simpler way to define a function equivalent to the `mystery` above.
   The function must satisfy the equality specified by the theorem `mystery_resolved`.
-  For the moment, leave the `sorry` in `mystery_resolved`.
+  For the moment, leave the `sorry`.
 -/
 
-def mystery₂ : Bool → Bool := sorry
+def mystery₂ : Bool → Bool :=
+    fun b: Bool => b
 
-theorem mystery_resolved (b: Bool): mystery b = mystery₂ b := by sorry
+theorem mystery_resolved (b: Bool): mystery b = mystery₂ b := by rfl
 
 
 /-
@@ -374,16 +375,26 @@ __Exercise__: the *exclusive or* is true when exactly one input is true.
 Define the connective, and give its truth table through examples.
 -/
 
-def xorB (a b : Bool) : Bool := sorry
+def xorB (a b : Bool) : Bool :=
+    (a = ¬ b) ∧ (a ∨ b)
 
-
+example : (xorB false false) = false  := by rfl
+example : (xorB false true)  = true  := by rfl
+example : (xorB true  false) = true := by rfl
+example : (xorB true  true)  = false  := by rfl
 
 /-
 __Exercise__: the *nand* connective is true when not both inputs are true.
 Define the connective, and give its truth table through examples.
 -/
 
-def nandB (a b : Bool) : Bool := sorry
+def nandB (a b : Bool) : Bool :=
+  ¬ (a = true ∧ b = true )
+
+example: nandB false false  = true  := by rfl
+example: nandB true false   = true  := by rfl
+example: nandB false true   = true  := by rfl
+example: nandB true true    = false := by rfl
 
 end Boolean_operators
 
@@ -424,28 +435,31 @@ a number, while the `false` branch evaluates to a string.
 Study the error displayed in the Infoview.
 -/
 
+--def condi (a:Nat):=
+--if a >= 0 then a else "no"
 
 /-
 __Exercise__: Redefine the negation using conditional expressions.
 -/
 
-def negIf (b : Bool) : Bool :=
-  sorry
 
-example : negB true  = negIf true  := by sorry
-example : negB false = negIf false := by sorry
+def negIf (b : Bool) : Bool :=
+  if b then false else true
+
+example : negB true  = negIf true  := by rfl
+example : negB false = negIf false := by rfl
 
 /-
 __Exercise__: Redefine the implication connective using conditional expressions.
 -/
 
 def impIf (a b : Bool) : Bool :=
-  sorry
+  if a ∧ ¬ b then false else true
 
-example : (impIf false false) = true  := by sorry
-example : (impIf false true)  = true  := by sorry
-example : (impIf true  false) = false := by sorry
-example : (impIf true  true)  = true  := by sorry
+example : (impIf false false) = true  := by rfl
+example : (impIf false true)  = true  := by rfl
+example : (impIf true  false) = false := by rfl
+example : (impIf true  true)  = true  := by rfl
 
 
 /-
@@ -453,12 +467,12 @@ __Exercise__: Redefine the XOR connective using conditional expressions.
 -/
 
 def xorIf (a b : Bool) : Bool :=
-  sorry
+  if a != b then true else false
 
-example : (xorIf false false) = false := by sorry
-example : (xorIf false true)  = true  := by sorry
-example : (xorIf true  false) = true  := by sorry
-example : (xorIf true  true)  = false := by sorry
+example : (xorIf false false) = false := by rfl
+example : (xorIf false true)  = true  := by rfl
+example : (xorIf true  false) = true  := by rfl
+example : (xorIf true  true)  = false := by rfl
 
 
 /-
@@ -467,11 +481,11 @@ of its three inputs are true.
 -/
 
 def majority (a b c : Bool) : Bool :=
-  sorry
+  if a = true ∧ b = true ∨ a = true ∧ c = true ∨ b= true ∧ c = true  then true else false
 
-example : majority true false true = true   := by sorry
-example : majority false true true = true   := by sorry
-example : majority false true false = false := by sorry
+example : majority true false true = true   := by rfl
+example : majority false true true = true   := by rfl
+example : majority false true false = false := by rfl
 
 
 end Conditional_expressions
@@ -844,11 +858,6 @@ State and prove the associativity of conjunction: a && (b && c) = (a && b) && c
 
 --- theorem and_associative (a b : Bool) : ... := sorry
 
-/-
-Hint: mind the priority of the operators && and =.
-You can put your mouse over them in the Infoview to see what operands Lean
-automatically groups together in the absence of parentheses.
--/
 
 /-
 
